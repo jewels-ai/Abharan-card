@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AR Video Try-On</title>
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
   <style>
@@ -118,6 +120,23 @@
         videoEl.pause();
         isPlaying = false;
         toggleButton.textContent = "▶️ Play Video";
+      }
+    });
+
+    // 🚫 Disable Right-Click
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    // 🚫 Disable Inspect Element & Dev Tools Shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (
+        e.key === "F12" || // F12
+        (e.ctrlKey && e.shiftKey && e.key === "I") || // Ctrl+Shift+I
+        (e.ctrlKey && e.shiftKey && e.key === "J") || // Ctrl+Shift+J
+        (e.ctrlKey && e.key === "u") || // Ctrl+U (view source)
+        (e.ctrlKey && e.shiftKey && e.key === "C") // Ctrl+Shift+C (inspect)
+      ) {
+        e.preventDefault();
+        alert("🚫 Action Disabled!");
       }
     });
   </script>
